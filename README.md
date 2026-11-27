@@ -1,22 +1,19 @@
-# Customer Segmentation Analysis (OIBSIP - Data Analytics Level 1, Task 2)
+# Wine Quality Prediction (OIBSIP - Data Analytics Level 2, Task 2)
 
 ## Project Overview
-This project segments mall customers into distinct behavioural groups using **K-Means Clustering** based on their annual income and spending score, helping businesses design targeted marketing strategies.
+This project predicts red wine quality based on physicochemical properties using three supervised classification algorithms: **Random Forest Classifier**, **SGD Classifier**, and **Support Vector Classifier (SVC)**.
 
 ## Dataset
-* **File:** `Mall_Customers.csv`
-* **Features Used:** `Annual Income (k$)`, `Spending Score (1-100)`
+* **File:** `winequality-red.csv` (UCI Machine Learning Repository)
+* **Features:** `fixed acidity`, `volatile acidity`, `citric acid`, `residual sugar`, `chlorides`, `free sulfur dioxide`, `total sulfur dioxide`, `density`, `pH`, `sulphates`, `alcohol`
+* **Target:** `quality` converted into binary labels (`1` = Good Quality for score $\ge 7$, `0` = Not Good for score $< 7$)
 
 ## Workflow & Methodology
-1. **Data Inspection & Cleaning:** Checked data types, descriptive statistics, missing values, and duplicates.
-2. **Feature Scaling:** Standardized selected features using `StandardScaler`.
-3. **Optimal Clusters ($K$):** Used the **Elbow Method** (WCSS) to identify $K = 5$ as the optimal number of clusters.
-4. **Clustering & Visualization:** Trained `KMeans(n_clusters=5)` and visualized segments using scatter plots and count bar charts.
-5. **Customer Profiling:** Analyzed mean income, spending score, and age per cluster to recommend targeted marketing actions.
+1. **Exploratory Data Analysis:** Checked missing values, quality score distribution, and feature correlations using a heatmap.
+2. **Preprocessing:** Split data (80/20 stratified) and standardized features using `StandardScaler`.
+3. **Model Training & Evaluation:** Trained and compared Random Forest, SGD, and SVC classifiers using accuracy, precision, recall, F1-score, and a confusion matrix.
+4. **Feature Importance:** Identified key chemical drivers using Random Forest feature importances.
 
-## Key Customer Segments Identified
-* **Standard / Balanced Customers:** Medium income, medium spending score.
-* **VIP / Target Customers:** High income, high spending score.
-* **Careful / Savers:** High income, low spending score.
-* **Impulsive Spenders:** Low income, high spending score.
-* **Budget-Conscious Customers:** Low income, low spending score.
+## Key Findings
+* **Best Model:** **Random Forest Classifier** achieved the highest accuracy (~94%), outperforming SVC and SGD.
+* **Top Predictors:** Higher **alcohol**, **sulphates**, and **citric acid** positively influence wine quality, whereas higher **volatile acidity** negatively affects it.
