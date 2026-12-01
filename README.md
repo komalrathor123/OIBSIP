@@ -1,20 +1,19 @@
-# Sentiment Analysis on Twitter Data
+# Credit Card Fraud Detection
 
 ## Overview
-This project performs Natural Language Processing (NLP) and machine learning classification to categorize tweets into **Positive**, **Neutral**, and **Negative** sentiments as part of the Oasis Infobyte Data Analytics Internship (Level 1 — Task 4).
+This project builds a machine learning classification pipeline to detect fraudulent credit card transactions on a heavily imbalanced dataset as part of the Oasis Infobyte Data Analytics Internship (Level 2 — Task 3).
 
 ## Tech Stack
 - **Language:** Python
-- **Libraries:** Pandas, NLTK, Scikit-learn, Matplotlib, Seaborn, WordCloud
+- **Libraries:** Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn
 - **Environment:** Jupyter Notebook (VS Code)
 
 ## Workflow & Key Steps
-1. **Data Cleaning & Exploration:** Handled missing entries, mapped numeric sentiment labels (`-1`, `0`, `1`) to readable classes, and visualized sentiment class distribution.
-2. **Text Preprocessing:** Lowercased text, removed punctuation/numbers, and filtered English stopwords using NLTK.
-3. **Feature Extraction:** Transformed processed text into numerical features using `TfidfVectorizer`.
-4. **Model Training & Evaluation:** Trained and compared **Multinomial Naive Bayes** and **Logistic Regression** models using accuracy, precision, recall, F1-score, and a confusion matrix.
-5. **Visualization & Error Analysis:** Generated sentiment-specific WordClouds and analyzed misclassified tweets to understand edge cases like sarcasm and ambiguous phrasing.
+1. **Exploratory Data Analysis (EDA):** Analyzed severe class imbalance (~0.17% fraud transactions), transaction amount distributions, and hourly transaction patterns.
+2. **Preprocessing & Splitting:** Scaled `Time` and `Amount` features with `StandardScaler` and performed an 80/20 stratified train-test split to preserve fraud class ratios.
+3. **Imbalance Handling & Model Training:** Trained **Logistic Regression** and **Decision Tree** classifiers using `class_weight='balanced'` to penalize missed fraud cases.
+4. **Evaluation & Interpretation:** Evaluated models using Precision, Recall, F1-Score, and AUC-ROC curves instead of raw accuracy, and analyzed top predictive features.
 
-## Key Findings
-- **Logistic Regression** outperformed Multinomial Naive Bayes in overall classification accuracy and F1-score across all three sentiment categories.
-- Misclassifications primarily occurred on short or sarcastic tweets where context beyond individual word frequencies is required.
+## Key Insights
+- **Recall** is prioritized over raw accuracy so fraudulent transactions are caught early without causing direct financial loss.
+- Both models achieved strong AUC-ROC discrimination, with `V14`, `V4`, and `V12` emerging among the strongest fraud indicators.
