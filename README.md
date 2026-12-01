@@ -1,19 +1,20 @@
-# Wine Quality Prediction (OIBSIP - Data Analytics Level 2, Task 2)
+# Sentiment Analysis on Twitter Data
 
-## Project Overview
-This project predicts red wine quality based on physicochemical properties using three supervised classification algorithms: **Random Forest Classifier**, **SGD Classifier**, and **Support Vector Classifier (SVC)**.
+## Overview
+This project performs Natural Language Processing (NLP) and machine learning classification to categorize tweets into **Positive**, **Neutral**, and **Negative** sentiments as part of the Oasis Infobyte Data Analytics Internship (Level 1 — Task 4).
 
-## Dataset
-* **File:** `winequality-red.csv` (UCI Machine Learning Repository)
-* **Features:** `fixed acidity`, `volatile acidity`, `citric acid`, `residual sugar`, `chlorides`, `free sulfur dioxide`, `total sulfur dioxide`, `density`, `pH`, `sulphates`, `alcohol`
-* **Target:** `quality` converted into binary labels (`1` = Good Quality for score $\ge 7$, `0` = Not Good for score $< 7$)
+## Tech Stack
+- **Language:** Python
+- **Libraries:** Pandas, NLTK, Scikit-learn, Matplotlib, Seaborn, WordCloud
+- **Environment:** Jupyter Notebook (VS Code)
 
-## Workflow & Methodology
-1. **Exploratory Data Analysis:** Checked missing values, quality score distribution, and feature correlations using a heatmap.
-2. **Preprocessing:** Split data (80/20 stratified) and standardized features using `StandardScaler`.
-3. **Model Training & Evaluation:** Trained and compared Random Forest, SGD, and SVC classifiers using accuracy, precision, recall, F1-score, and a confusion matrix.
-4. **Feature Importance:** Identified key chemical drivers using Random Forest feature importances.
+## Workflow & Key Steps
+1. **Data Cleaning & Exploration:** Handled missing entries, mapped numeric sentiment labels (`-1`, `0`, `1`) to readable classes, and visualized sentiment class distribution.
+2. **Text Preprocessing:** Lowercased text, removed punctuation/numbers, and filtered English stopwords using NLTK.
+3. **Feature Extraction:** Transformed processed text into numerical features using `TfidfVectorizer`.
+4. **Model Training & Evaluation:** Trained and compared **Multinomial Naive Bayes** and **Logistic Regression** models using accuracy, precision, recall, F1-score, and a confusion matrix.
+5. **Visualization & Error Analysis:** Generated sentiment-specific WordClouds and analyzed misclassified tweets to understand edge cases like sarcasm and ambiguous phrasing.
 
 ## Key Findings
-* **Best Model:** **Random Forest Classifier** achieved the highest accuracy (~94%), outperforming SVC and SGD.
-* **Top Predictors:** Higher **alcohol**, **sulphates**, and **citric acid** positively influence wine quality, whereas higher **volatile acidity** negatively affects it.
+- **Logistic Regression** outperformed Multinomial Naive Bayes in overall classification accuracy and F1-score across all three sentiment categories.
+- Misclassifications primarily occurred on short or sarcastic tweets where context beyond individual word frequencies is required.
